@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading animation — demo</title>
+<!-- 1. In <head>: decides whether to play (once per session, ?intro to replay, ?nointro to skip, off with reduced motion) -->
+<script>(()=>{try{const q=new URLSearchParams(location.search);if(q.has('nointro')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(q.has('intro')||!sessionStorage.getItem('pl-done'))document.documentElement.classList.add('pl')}catch{}})()</script>
+<link rel="stylesheet" href="../src/loading-animation.css">
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;min-height:100vh;background:#fff;color:#777;font:400 16px/1.35 "Heros",Arial,sans-serif;padding:8vh 6vw}
+ a{color:#777;text-decoration:none}a:hover{color:#111}
+ h1{margin:0 0 4vh;font-size:clamp(40px,7vw,96px);font-weight:500;letter-spacing:-.06em;line-height:.95;color:#111}
+ p{max-width:46ch}
+</style>
+</head>
+<body>
+<!-- 2. First thing in <body>: the preloader. data-text = the word, data-ring = the text on the phone circle -->
+<div class="preloader" data-text="Loading animation" data-ring="Loading animation · " aria-hidden="true"><div class="preloader__bg"></div><div class="preloader__stage"><p class="preloader__word"></p></div><svg width="0" height="0" style="position:absolute"><filter id="pl-ink" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB"><feImage id="pl-pull" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="5"/><feColorMatrix id="pl-threshold" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 14 -4.44"/></filter><filter id="pl-bake" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 14 -4.44"/></filter><filter id="pl-ring-ink" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 14 -4.44"/></filter></svg></div>
+
+<main data-preloader-reveal>
+  <h1>Loading animation</h1>
+  <p>On a desktop the word rises into masks with liquid ink, does a second round, then a circle closes to the centre and cuts it away. On a phone the text sits on a small rotating circle.</p>
+  <p><a href="?intro">Replay the animation</a></p>
+</main>
+
+<!-- 3. Optional settings, then the script at the end of <body> -->
+<script>
+  window.LOADING_ANIMATION = {
+    ink:  { blur: .028, dil: .006, et: .045, st: .26, dt: .35 },
+    ring: { kern: -.135, size: 6, radius: 8.5, turn: 9 },
+    close: 760
+  };
+</script>
+<script defer src="../src/loading-animation.js"></script>
+</body>
+</html>
