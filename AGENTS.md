@@ -16,5 +16,8 @@ You were asked to add the **Loading animation** from this repository to the user
 5. Add `data-preloader-reveal` to the header and footer so they enter when the circle opens.
 6. If the site already has a preloader, remove it.
 
+## Font
+The CSS uses the open-source font TeX Gyre Heros (GUST Font License). Copy the `src/fonts` folder too and keep it next to the CSS file. If the site has its own font, set it instead and skip the folder. Never replace it with a commercial font file.
+
 ## Check
 Ask the user to open the home page with `?intro` on a desktop and on a phone, in Chrome and Safari.
